@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Save, tag, search and copy your Claude prompts." />
+    <title>Prompt Library</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Prompt Library</h1>
+      <p class="tagline">Save, tag, search and copy your best prompts. Stored only in this browser.</p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add a prompt</h2>
+        <form id="prompt-form" novalidate>
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" maxlength="120" required autocomplete="off" />
+
+          <label for="body">Prompt</label>
+          <textarea id="body" name="body" rows="6" required></textarea>
+
+          <label for="tags">Tags <span class="hint">(comma separated, e.g. coding, review)</span></label>
+          <input id="tags" name="tags" type="text" autocomplete="off" />
+
+          <ul id="form-errors" class="errors" role="alert"></ul>
+          <button type="submit">Save prompt</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading">Your prompts <span id="count" class="count"></span></h2>
+          <div class="filters">
+            <label class="visually-hidden" for="search">Search prompts</label>
+            <input id="search" type="search" placeholder="Search title, text, tags" autocomplete="off" />
+            <label class="visually-hidden" for="tag-filter">Filter by tag</label>
+            <select id="tag-filter">
+              <option value="">All tags</option>
+            </select>
+          </div>
+        </div>
+        <p id="empty" class="empty" hidden></p>
+        <ul id="prompt-list" class="prompt-list"></ul>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
